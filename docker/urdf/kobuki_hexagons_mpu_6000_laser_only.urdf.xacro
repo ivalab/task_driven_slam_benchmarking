@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+    Replication variant of configs/urdf/gazebo/kobuki_hexagons_fisheye_stereo_mpu_6000_laser.urdf.xacro
+    without the fisheye stereo cameras (the 2D-laser SLAM demo does not use them, and camera sensors
+    would need an OpenGL context in a headless, GPU-less gzserver).
+    - Base      : kobuki
+    - Stacks    : hexagons
+    - IMU Sensor: mpu_6000
+    - 2D laser  : simulated laser (/scan)
+-->
+<robot name="turtlebot" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find turtlebot_description)/urdf/turtlebot_common_library.urdf.xacro" />
+  <xacro:include filename="$(find closedloop_nav_slam)/configs/urdf/gazebo/sensors/kobuki_mpu_6000.urdf.xacro" />
+  <xacro:include filename="$(find turtlebot_description)/urdf/stacks/hexagons.urdf.xacro"/>
+  <xacro:include filename="$(find closedloop_nav_slam)/configs/urdf/gazebo/sensors/laser.urdf.xacro"/>
+
+  <xacro:kobuki/>
+  <xacro:stack_hexagons parent="base_link"/>
+  <xacro:sensor_laser   parent="base_link"/>
+</robot>
